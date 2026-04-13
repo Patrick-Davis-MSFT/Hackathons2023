@@ -7,7 +7,7 @@
 	"features": {
 		"ghcr.io/devcontainers/features/azure-cli:1": {},
 		"ghcr.io/devcontainers/features/github-cli:1": {},
-		"ghcr.io/devcontainers/features/powershell:1": {},
+		"ghcr.io/devcontainers/features/powershell:2": {},
 		"ghcr.io/devcontainers/features/python:1": { "installPackages": ["python3-pip"] },
 		"ghcr.io/rchaganti/vsc-devcontainer-features/azurebicep:1": {},
 		"ghcr.io/oleksis/devcontainer-features/python-launcher:1": {},
