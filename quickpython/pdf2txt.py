@@ -1,17 +1,15 @@
 # this file will translate a text PDF file into a text file
 # install requirements first pip install -r ./requirements.txt or with pyenv - pyenv exec pip install -r ./requirements.txt
 # to run this file, type in the command line:
-# python pdf2txt.py -o <output file> -i <input pdf> -d <service name> -k <service key>
+# python pdf2txt.py -o <output file> -i <input pdf> -d <service name>
 # the output file will be in the same directory as the input file
 # output appends to existing file, so if you want to start fresh, delete the output file
 
 import sys
 import html
-from pypdf import PdfReader, PdfWriter
 import argparse
 from azure.ai.formrecognizer import DocumentAnalysisClient
-from azure.core.credentials import AzureKeyCredential
-from azure.ai.formrecognizer import DocumentAnalysisClient
+from azure.identity import AzureCliCredential
 
 def table_to_html(table):
     table_html = "<table>"
@@ -39,11 +37,8 @@ if __name__ == "__main__":
     parser.add_argument('-i', '--input', help='input file name', required=True)
     
     parser.add_argument('-d', '--doc_intel', help='Service Name for Document Intelligence', required=True)
-    parser.add_argument('-k', '--doc_key', help='Service Key for Document Intelligence', required=True)
     args = parser.parse_args()
-    form_recognizer_creds = (
-        default_creds if args.doc_key is None else AzureKeyCredential(args.doc_key)
-    )
+    form_recognizer_creds = AzureCliCredential()
 
     offset = 0
     page_map = []
